@@ -4,27 +4,25 @@ export default function BusinessReasoningCard({ reasoning }) {
   if (!reasoning) return null;
 
   return (
-    <div className="glass-card-glow p-6 rounded-3xl border border-purple-500/40 bg-gradient-to-r from-purple-950/30 via-slate-900/80 to-indigo-950/30 mb-8 relative overflow-hidden shadow-2xl shadow-purple-950/40">
-      <div className="absolute top-0 right-0 w-40 h-40 bg-purple-500/10 rounded-full blur-2xl pointer-events-none"></div>
-      
-      <div className="flex items-center justify-between mb-3 relative z-10">
+    <div className="saas-card-featured p-6 rounded-2xl mb-8 relative overflow-hidden">
+      <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-purple-600/30 border border-purple-500/50 flex items-center justify-center text-xs font-bold text-purple-300 shadow-lg shadow-purple-500/20">
-            STRATEGY
+          <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center text-xs font-mono font-bold text-white shadow-md shadow-blue-500/20">
+            AI
           </div>
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider gradient-text-violet">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
               Featured Business Reasoning Summary
             </h3>
-            <span className="text-[10px] text-slate-400 font-mono">Synthesized by Business Reasoning Agent Node</span>
+            <span className="text-[10px] text-slate-500 font-mono">Synthesized by Business Reasoning Agent Node</span>
           </div>
         </div>
-        <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+        <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-blue-100/80 text-blue-700 border border-blue-200">
           Strategic Insight
         </span>
       </div>
 
-      <p className="text-sm text-slate-100 leading-relaxed font-medium relative z-10 pl-1">
+      <p className="text-sm text-slate-800 leading-relaxed font-medium pl-1 font-sans">
         "{reasoning}"
       </p>
     </div>

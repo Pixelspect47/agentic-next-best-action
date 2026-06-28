@@ -18,31 +18,21 @@ export default function AgentProgress({ logs, isAnalyzing }) {
   const completedCount = completedAgents.size;
 
   return (
-    <div className="glass-card rounded-3xl p-6 mb-8 border border-cyan-500/20 relative overflow-hidden">
-      {/* Background ambient light */}
-      <div className="absolute -top-24 -left-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 relative z-10">
+    <div className="saas-card rounded-2xl p-6 mb-8 bg-white border border-slate-200">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-slate-100">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
-            <h3 className="text-sm font-bold text-white tracking-wider uppercase flex items-center gap-2">
-              LangGraph Multi-Agent Orchestration Graph
-            </h3>
-          </div>
-          <p className="text-xs text-slate-400 mt-0.5">Real-time DAG execution state & data flow monitoring</p>
+          <h3 className="text-sm font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            LangGraph Multi-Agent Orchestration Panel
+          </h3>
+          <p className="text-xs text-slate-500 mt-0.5">Real-time DAG execution state & data flow monitoring</p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="text-xs text-cyan-300 font-bold bg-cyan-950/80 px-3.5 py-1.5 rounded-full border border-cyan-500/30 shadow-lg shadow-cyan-950/50 font-mono">
-            {completedCount} / {AGENT_NODES.length} Active Nodes Synchronized
-          </span>
-        </div>
+        <span className="text-xs text-blue-600 font-bold bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 font-mono">
+          {completedCount} / {AGENT_NODES.length} Nodes Synchronized
+        </span>
       </div>
 
-      {/* Interactive Node Graph */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {AGENT_NODES.map((node, idx) => {
           const isDone = completedAgents.has(node.name);
           const isRunning = isAnalyzing && !isDone && (idx === 0 || completedAgents.has(AGENT_NODES[idx - 1].name));
@@ -52,23 +42,23 @@ export default function AgentProgress({ logs, isAnalyzing }) {
           return (
             <div
               key={node.id}
-              className={`p-4 rounded-2xl border transition-all duration-500 relative group ${
+              className={`p-4 rounded-xl border transition-all duration-300 ${
                 isHub && isRunning
-                  ? 'bg-purple-950/40 border-purple-500/80 shadow-2xl shadow-purple-500/30 animate-pulse-glow scale-[1.02]'
+                  ? 'bg-blue-50/80 border-blue-300 shadow-md scale-[1.01]'
                   : isDone
-                  ? 'bg-slate-900/60 border-cyan-500/40 text-white shadow-lg shadow-cyan-950/20'
+                  ? 'bg-slate-50/60 border-slate-200 text-slate-900'
                   : isRunning
-                  ? 'bg-cyan-950/40 border-cyan-400/80 text-white shadow-xl shadow-cyan-500/30 animate-pulse-glow scale-[1.02]'
-                  : 'bg-slate-900/30 border-slate-800/80 text-slate-500'
+                  ? 'bg-blue-50/50 border-blue-200 text-slate-900 animate-pulse'
+                  : 'bg-slate-50/20 border-slate-100 text-slate-400'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-6 h-6 rounded-lg bg-slate-800/80 border border-slate-700/80 flex items-center justify-center text-[11px] font-mono font-bold text-cyan-400">
+                  <span className="w-6 h-6 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[11px] font-mono font-bold text-blue-600 shadow-xs">
                     {node.num}
                   </span>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-200 group-hover:text-cyan-300 transition-colors">
+                    <h4 className="text-xs font-bold text-slate-800">
                       {node.name}
                     </h4>
                     <span className="text-[10px] text-slate-400 block font-mono">{node.role}</span>
@@ -76,21 +66,21 @@ export default function AgentProgress({ logs, isAnalyzing }) {
                 </div>
 
                 {isDone ? (
-                  <span className="text-emerald-400 text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-950/60 border border-emerald-500/30">
+                  <span className="text-emerald-600 text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200">
                     Done
                   </span>
                 ) : isRunning ? (
-                  <span className="text-cyan-300 text-[11px] font-bold px-2 py-0.5 rounded-md bg-cyan-950/80 border border-cyan-400/50 flex items-center gap-1.5 font-mono">
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+                  <span className="text-blue-600 text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 flex items-center gap-1.5 font-mono">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-ping"></span>
                     Active
                   </span>
                 ) : (
-                  <span className="text-slate-600 text-[11px] font-mono">Standby</span>
+                  <span className="text-slate-400 text-[11px] font-mono">Standby</span>
                 )}
               </div>
 
-              <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px]">
-                <p className="text-slate-400 truncate pr-2 font-sans">
+              <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <p className="text-slate-500 truncate pr-2 font-sans">
                   {isDone
                     ? (logItem ? logItem.message : 'State updated.')
                     : isRunning
