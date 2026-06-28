@@ -39,7 +39,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex font-sans selection:bg-blue-600 selection:text-white transition-colors duration-300">
       <Sidebar />
 
       <div className="flex-1 flex flex-col min-w-0">
@@ -48,10 +48,10 @@ export default function App() {
         <main className="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto">
           <header className="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
                 Decision Intelligence Overview
               </h2>
-              <p className="text-slate-500 text-xs sm:text-sm mt-0.5">
+              <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-0.5">
                 Multi-agent AI orchestration, enterprise sales playbooks, and decision guidance
               </p>
             </div>
@@ -64,7 +64,7 @@ export default function App() {
           <InteractionForm onAnalyze={handleAnalyze} isLoading={isLoading} />
 
           {error && (
-            <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold mb-6 flex items-center gap-3">
+            <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs font-semibold mb-6 flex items-center gap-3">
               <span>⚠️</span> {error}
             </div>
           )}
@@ -91,10 +91,10 @@ export default function App() {
 
                   <section className="space-y-4">
                     <div className="flex justify-between items-center mb-2">
-                      <h3 className="text-lg font-extrabold text-slate-900">
+                      <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
                         Recommended Next Best Actions
                       </h3>
-                      <span className="text-xs text-blue-600 font-mono bg-blue-50 px-3 py-1 rounded-full border border-blue-100 font-semibold">
+                      <span className="text-xs text-blue-600 dark:text-blue-400 font-mono bg-blue-50 dark:bg-blue-950/60 px-3 py-1 rounded-full border border-blue-100 dark:border-blue-900 font-semibold">
                         {analysisResult.next_best_actions ? analysisResult.next_best_actions.length : 0} Strategy Recommendations
                       </span>
                     </div>
@@ -119,7 +119,7 @@ export default function App() {
           )}
         </main>
 
-        <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-400 font-mono">
+        <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-4 text-center text-xs text-slate-400 dark:text-slate-500 font-mono transition-colors duration-300">
           NextBestAI • Enterprise Multi-Agent SaaS Platform
         </footer>
       </div>
