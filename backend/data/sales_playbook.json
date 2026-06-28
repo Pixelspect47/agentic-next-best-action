@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pb-01",
+    "topic": "Enterprise Pricing & Discount Guidelines",
+    "stage": "Pricing Discussion",
+    "content": "When an enterprise customer expresses interest in the Enterprise Plan but shows pricing hesitation: 1) Send the Enterprise Pricing & Feature Tier matrix detailing volume discounts. 2) Highlight ROI metrics and offer custom annual billing options with a 10-15% discount for upfront annual commitment."
+  },
+  {
+    "id": "pb-02",
+    "topic": "Security & SOC2 Compliance Requests",
+    "stage": "Technical Discussion",
+    "content": "If a prospect inquires about enterprise security, data privacy, or request SOC2 documents: Send the official SOC2 Type II Security Package immediately. Include summary of encryption standards (AES-256 at rest, TLS 1.3 in transit) and offer a security deep-dive call with the Solutions Architect."
+  },
+  {
+    "id": "pb-03",
+    "topic": "Follow-Up Cadence Post Demo",
+    "stage": "Product Demo",
+    "content": "Within 24 hours of completing a product demo, schedule a decision follow-up session for the following week. Provide a summary slide deck and clear evaluation next steps to maintain momentum."
+  },
+  {
+    "id": "pb-04",
+    "topic": "Handling Competitor Objections",
+    "stage": "Discovery Call",
+    "content": "When prospect mentions legacy competitors, highlight our automated agentic orchestration, real-time decision intelligence, and faster time-to-value without heavy manual workflows."
+  }
+]

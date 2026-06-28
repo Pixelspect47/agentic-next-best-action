@@ -1,0 +1,13 @@
+# Python / Backend ignores
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+chroma_db/
+
+# Node / Frontend ignores
+node_modules/
+dist/
+.DS_Store
+*.log
