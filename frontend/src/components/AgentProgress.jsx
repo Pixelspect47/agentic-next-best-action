@@ -19,19 +19,36 @@ export default function AgentProgress({ logs, isAnalyzing }) {
 
   return (
     <div className="saas-card rounded-2xl p-6 mb-8 bg-white border border-slate-200">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-slate-100">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5 pb-4 border-b border-slate-100">
         <div>
           <h3 className="text-sm font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            LangGraph Multi-Agent Orchestration Panel
+            Planner-Based Multi-Agent Orchestration
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">Real-time DAG execution state & data flow monitoring</p>
+          <p className="text-xs text-slate-500 mt-0.5">Dynamic execution state & Shared AgentState coordination</p>
         </div>
 
         <span className="text-xs text-blue-600 font-bold bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 font-mono">
-          {completedCount} / {AGENT_NODES.length} Nodes Synchronized
+          {completedCount} / {AGENT_NODES.length} Agents Executed
         </span>
       </div>
 
+      {/* Informational Planner / Orchestration Banner */}
+      <div className="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+        <div className="flex items-center justify-between mb-1.5">
+          <span className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono">
+            Planner / Orchestration
+          </span>
+          <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200 font-mono">
+            ✓ Initialized
+          </span>
+        </div>
+        <p className="text-xs text-slate-600 leading-relaxed font-sans">
+          LangGraph initializes the workflow, creates the execution plan, manages the shared AgentState, and orchestrates the execution of specialized agents.
+        </p>
+      </div>
+
+      {/* 8 Execution Agent Nodes */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {AGENT_NODES.map((node, idx) => {
           const isDone = completedAgents.has(node.name);
