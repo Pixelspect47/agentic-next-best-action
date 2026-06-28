@@ -7,9 +7,19 @@ def run_explanation_agent(state: AgentState) -> AgentState:
     
     for act in actions:
         action_id = act.get("id", "")
+        evidence_items = act.get("evidence", [])
+        
+        # Convert structured dictionary evidence into titles for explanation summary
+        evidence_titles = []
+        for ev in evidence_items:
+            if isinstance(ev, dict):
+                evidence_titles.append(f"[{ev.get('category', 'Evidence')}] {ev.get('title', '')}")
+            else:
+                evidence_titles.append(str(ev))
+                
         explanations[action_id] = (
             f"Action '{act.get('title')}' is recommended with {act.get('confidence')}% confidence. "
-            f"Key rationale: {act.get('reasoning')}. Supported by evidence: {', '.join(act.get('evidence', []))}."
+            f"Key rationale: {act.get('reasoning')}. Supported by evidence: {', '.join(evidence_titles)}."
         )
         
     log: AgentStepLog = {

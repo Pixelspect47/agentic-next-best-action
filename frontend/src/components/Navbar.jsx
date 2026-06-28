@@ -5,13 +5,13 @@ export default function Navbar() {
     <nav className="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-xl text-white shadow-lg shadow-indigo-500/30">
-            ⚡
+          <div className="w-9 h-9 rounded-xl bg-cyan-600 flex items-center justify-center font-bold text-sm text-white shadow-lg shadow-cyan-500/20">
+            AI
           </div>
           <div>
             <h1 className="font-bold text-lg tracking-tight text-white flex items-center gap-2">
-              NextBest<span className="gradient-text">AI</span>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              NextBest<span className="gradient-text-ai">AI</span>
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
                 Agentic Platform
               </span>
             </h1>

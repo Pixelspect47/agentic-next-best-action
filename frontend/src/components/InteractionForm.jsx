@@ -22,15 +22,15 @@ export default function InteractionForm({ onAnalyze, isLoading }) {
   };
 
   return (
-    <div className="glass-card rounded-2xl p-6 mb-8 border border-slate-800">
+    <div className="glass-card rounded-3xl p-6 mb-8 border border-slate-800">
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-bold text-white flex items-center gap-2">
-          📝 Customer Interaction Analysis
+        <h2 className="text-xl font-bold text-white tracking-tight">
+          Customer Interaction Analysis
         </h2>
         <button
           type="button"
           onClick={loadSampleScenario}
-          className="text-xs text-indigo-400 hover:text-indigo-300 underline font-medium"
+          className="text-xs text-cyan-400 hover:text-cyan-300 underline font-medium"
         >
           Load Hackathon Sample Scenario
         </button>
@@ -44,7 +44,7 @@ export default function InteractionForm({ onAnalyze, isLoading }) {
               type="text"
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
-              className="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 transition-colors"
+              className="w-full bg-slate-900/80 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors font-sans"
               placeholder="e.g. Acme Corp"
               required
             />
@@ -54,7 +54,7 @@ export default function InteractionForm({ onAnalyze, isLoading }) {
             <select
               value={crmStage}
               onChange={(e) => setCrmStage(e.target.value)}
-              className="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 transition-colors"
+              className="w-full bg-slate-900/80 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors font-sans"
             >
               <option value="Discovery Call">Discovery Call</option>
               <option value="Product Demo">Product Demo</option>
@@ -72,7 +72,7 @@ export default function InteractionForm({ onAnalyze, isLoading }) {
             rows={5}
             value={interactionText}
             onChange={(e) => setInteractionText(e.target.value)}
-            className="w-full bg-slate-900/80 border border-slate-700 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-indigo-500 transition-colors font-mono"
+            className="w-full bg-slate-900/80 border border-slate-700/80 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors font-mono"
             placeholder="Paste customer meeting notes or transcript here..."
             required
           />
@@ -81,7 +81,7 @@ export default function InteractionForm({ onAnalyze, isLoading }) {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full glow-btn text-white py-3.5 px-6 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
+          className="w-full glow-btn-cyan text-white py-3.5 px-6 rounded-xl font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
         >
           {isLoading ? (
             <>
@@ -90,7 +90,7 @@ export default function InteractionForm({ onAnalyze, isLoading }) {
             </>
           ) : (
             <>
-              🚀 Run Multi-Agent Decision Engine
+              Run Multi-Agent Decision Engine
             </>
           )}
         </button>

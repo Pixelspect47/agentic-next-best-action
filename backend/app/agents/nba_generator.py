@@ -1,20 +1,27 @@
 import datetime
 import uuid
 from typing import List
-from app.state.agent_state import AgentState, AgentStepLog, NextBestActionItem
+from app.state.agent_state import AgentState, AgentStepLog
 
 def run_nba_generator_agent(state: AgentState) -> AgentState:
     text = state.get("interaction_text", "").lower()
-    actions: List[NextBestActionItem] = []
+    actions = []
     
     if "pricing" in text or "cost" in text or "demo" in text:
         actions.append({
             "id": f"nba-{uuid.uuid4().hex[:6]}",
             "title": "Send Enterprise Pricing Document & Custom Tier Breakdown",
+            "priority": "High",
             "confidence": 96,
             "stage": "Pricing Discussion",
+            "expected_impact": "Reduce deal slippage and increase likelihood of progressing to Negotiation stage.",
+            "suggested_timeline": "Within 24 hours",
+            "assigned_owner": "Assigned Account Executive",
             "reasoning": "Customer expressed strong interest in Enterprise features but raised explicit pricing concerns post-demo.",
-            "evidence": ["Playbook pb-01: Enterprise Pricing Guidelines", "Meeting note signal: Concerned about pricing"],
+            "evidence": [
+                {"category": "Sales Playbook", "title": "Enterprise Pricing Guidelines", "content": "When an enterprise customer expresses interest in the Enterprise Plan but shows pricing hesitation: Send the Enterprise Pricing & Feature Tier matrix detailing volume discounts and offer custom annual billing options with a 10-15% discount."},
+                {"category": "CRM Insights", "title": "Customer Intent Signal", "content": "Customer liked demo but explicitly raised concerns regarding pricing for 50+ seats."}
+            ],
             "status": "pending"
         })
         
@@ -22,10 +29,17 @@ def run_nba_generator_agent(state: AgentState) -> AgentState:
         actions.append({
             "id": f"nba-{uuid.uuid4().hex[:6]}",
             "title": "Send SOC2 Compliance Package & Schedule Security Deep-Dive",
+            "priority": "High",
             "confidence": 94,
             "stage": "Technical Discussion",
+            "expected_impact": "Clear technical roadblock and accelerate enterprise security clearance.",
+            "suggested_timeline": "Immediate (Within 12 hours)",
+            "assigned_owner": "Solutions Architect & Sales Rep",
             "reasoning": "Prospect requested formal SOC2 compliance documentation to pass internal enterprise security clearance.",
-            "evidence": ["Doc soc2-01: SOC2 Type II Compliance Overview", "Meeting note signal: Requested SOC2 documentation"],
+            "evidence": [
+                {"category": "Compliance Documentation", "title": "SOC2 Type II Overview", "content": "Our platform undergoes annual independent audits to maintain SOC2 Type II compliance across Trust Services Criteria: Security, Availability, and Confidentiality. Includes AES-256 encryption at rest and TLS 1.3 in transit."},
+                {"category": "CRM Insights", "title": "Security Audit Signal", "content": "Customer requested official SOC2 security package before executive sign-off next week."}
+            ],
             "status": "pending"
         })
         
@@ -33,10 +47,17 @@ def run_nba_generator_agent(state: AgentState) -> AgentState:
         actions.append({
             "id": f"nba-{uuid.uuid4().hex[:6]}",
             "title": "Schedule Executive Follow-up & Decision Alignment Call for Next Week",
+            "priority": "Medium",
             "confidence": 91,
             "stage": "Negotiation",
+            "expected_impact": "Maintain deal momentum and lock in definitive evaluation commitment.",
+            "suggested_timeline": "By end of day",
+            "assigned_owner": "Account Executive",
             "reasoning": "Customer indicated a definitive evaluation deadline next week; locking in calendar time ensures momentum.",
-            "evidence": ["Playbook pb-03: Follow-Up Cadence Post Demo", "Meeting note signal: Decision timeline next week"],
+            "evidence": [
+                {"category": "Sales Playbook", "title": "Follow-Up Cadence Post Demo", "content": "Within 24 hours of completing a product demo, schedule a decision follow-up session for the following week."},
+                {"category": "CRM Insights", "title": "Timeline Signal", "content": "Active evaluation timeline confirmed for next week."}
+            ],
             "status": "pending"
         })
         
@@ -44,14 +65,20 @@ def run_nba_generator_agent(state: AgentState) -> AgentState:
         actions.append({
             "id": f"nba-{uuid.uuid4().hex[:6]}",
             "title": "Send Solution Overview & Schedule Next Discovery Sync",
+            "priority": "Medium",
             "confidence": 85,
             "stage": "Discovery Call",
+            "expected_impact": "Establish clear evaluation next steps.",
+            "suggested_timeline": "Within 48 hours",
+            "assigned_owner": "Sales Rep",
             "reasoning": "Standard follow-up action to establish clear next steps following general interaction.",
-            "evidence": ["Standard Sales Playbook Guide"],
+            "evidence": [
+                {"category": "Sales Playbook", "title": "Standard Sales Guide", "content": "Send post-call recap and schedule discovery follow-up."}
+            ],
             "status": "pending"
         })
         
-    log: AgentStepLog = {
+    log = {
         "agent_name": "Next Best Action Generator",
         "status": "completed",
         "timestamp": datetime.datetime.now().isoformat(),
